@@ -1,0 +1,284 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zastroi Expert | Девелопмент нового уровня</title>
+  <meta name="description" content="Премиальный сайт для застройщика: современные жилые комплексы, офисные пространства и коммерческие объекты." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'main/styles.css' %}" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="#">Zastroi Expert</a>
+      <button type="button" class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav"></button>
+      <div class="nav-shell" id="main-nav">
+        <nav class="nav-links" aria-label="Основное меню">
+          <a href="#about">О нас</a>
+          <a href="#how">Как купить</a>
+          <a href="#projects">Объекты</a>
+          <a href="#calc">Ипотека</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <a class="btn btn-small nav-apply" href="#contacts">Оставить заявку</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="tag">Надежный застройщик</p>
+          <h1>Современные жилые комплексы с красивой архитектурой и комфортом</h1>
+          <p class="subtitle">
+            Полный цикл: проектирование, строительство, сопровождение сделки и сервис после сдачи.
+            Прозрачные сроки и понятные условия покупки.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#projects">Смотреть объекты</a>
+            <a class="btn btn-light" href="#calc">Рассчитать ипотеку</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>15+</strong><span>лет опыта</span></div>
+            <div><strong>40</strong><span>проектов</span></div>
+            <div><strong>98%</strong><span>сданы в срок</span></div>
+          </div>
+        </div>
+        <div class="hero-image-wrap">
+          {% if featured %}
+            <img
+              class="hero-image"
+              src="{{ featured.image_url }}"
+              alt="{{ featured.name }}"
+            />
+            <div class="image-badge">Объект: {{ featured.name }}</div>
+          {% else %}
+            <img
+              class="hero-image"
+              src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1400&q=80"
+              alt="Современный жилой объект застройщика"
+            />
+            <div class="image-badge">Объект в продаже: Skyline Residence</div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <h2>Почему выбирают нас</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Архитектура</h3>
+            <p>Эстетичные фасады, удобные планировки и продуманные общественные пространства.</p>
+          </article>
+          <article class="card">
+            <h3>Технологии</h3>
+            <p>Современные инженерные системы, энергоэффективность и высокие стандарты строительства.</p>
+          </article>
+          <article class="card">
+            <h3>Надежность</h3>
+            <p>Соблюдение сроков, юридическая прозрачность и сопровождение на каждом этапе.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <h2>Как купить квартиру</h2>
+        <p class="section-lead">Четыре простых шага — от выбора до ключей.</p>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <h3>Выбор</h3>
+            <p>Подберем планировку и этаж, организуем показ или онлайн-тур.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <h3>Бронь</h3>
+            <p>Фиксируем цену и квартиру, готовим договор и график платежей.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <h3>Оплата</h3>
+            <p>Наличные, рассрочка от застройщика или ипотека с банками-партнёрами.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">4</span>
+            <h3>Сдача</h3>
+            <p>Приёмка с представителем, оформление собственности и заселение.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2>Наши объекты</h2>
+          <p class="section-lead">Жилые и коммерческие проекты. Фильтруйте по статусу.</p>
+        </div>
+        {% if projects %}
+          <div class="filter-bar" role="group" aria-label="Фильтр объектов">
+            <button type="button" class="filter-btn is-active" data-filter="all">Все</button>
+            <button type="button" class="filter-btn" data-filter="sale">В продаже</button>
+            <button type="button" class="filter-btn" data-filter="build">Строится</button>
+            <button type="button" class="filter-btn" data-filter="done">Сдан</button>
+          </div>
+          <div class="project-grid">
+            {% for p in projects %}
+              <article class="project-card" data-status="{{ p.status }}">
+                <div class="project-card-image-wrap">
+                  <img src="{{ p.image_url }}" alt="{{ p.name }}" class="project-card-image" loading="lazy" />
+                  <span class="project-status">{{ p.get_status_display }}</span>
+                </div>
+                <div class="project-card-body">
+                  <h3>{{ p.name }}</h3>
+                  <p>{{ p.description }}</p>
+                  {% if p.stat_1 or p.stat_2 or p.stat_3 %}
+                    <div class="project-card-stats">
+                      {% if p.stat_1 %}<span>{{ p.stat_1 }}</span>{% endif %}
+                      {% if p.stat_2 %}<span>{{ p.stat_2 }}</span>{% endif %}
+                      {% if p.stat_3 %}<span>{{ p.stat_3 }}</span>{% endif %}
+                    </div>
+                  {% endif %}
+                  <a class="text-link" href="#contacts">Узнать условия</a>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="empty-hint">Объекты скоро появятся. Звоните — подскажем по текущим предложениям.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="section section-alt" id="calc">
+      <div class="container calc-layout">
+        <div>
+          <h2>Калькулятор ипотеки</h2>
+          <p class="section-lead">Примерный платёж в месяц. Не является публичной офертой.</p>
+        </div>
+        <div class="calc-card">
+          <div class="calc-row">
+            <label for="calc-price">Стоимость, ₽</label>
+            <input id="calc-price" type="number" min="0" step="100000" value="15000000" />
+          </div>
+          <div class="calc-row">
+            <label for="calc-down">Первый взнос, %</label>
+            <input id="calc-down" type="number" min="0" max="90" step="1" value="20" />
+          </div>
+          <div class="calc-row two">
+            <div>
+              <label for="calc-years">Срок, лет</label>
+              <input id="calc-years" type="number" min="1" max="30" step="1" value="20" />
+            </div>
+            <div>
+              <label for="calc-rate">Ставка, % годовых</label>
+              <input id="calc-rate" type="number" min="0.1" max="30" step="0.1" value="12" />
+            </div>
+          </div>
+          <div class="calc-result">
+            <span>Платёж в месяц</span>
+            <strong id="calc-payment">—</strong>
+          </div>
+          <button type="button" class="btn" id="calc-run">Пересчитать</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <h2>Отзывы клиентов</h2>
+        <div class="review-grid">
+          <blockquote class="review-card">
+            <p>«Купили квартиру в новостройке: всё по договору, менеджер на связи каждый этап. Качество отделки приятно удивило.»</p>
+            <footer>— Айгерим, семья из трёх человек</footer>
+          </blockquote>
+          <blockquote class="review-card">
+            <p>«Оформили ипотеку через партнёрский банк быстрее, чем ожидали. Прозрачные платежи, без сюрпризов в договоре.»</p>
+            <footer>— Данияр, IT-специалист</footer>
+          </blockquote>
+          <blockquote class="review-card">
+            <p>«Сдали дом вовремя, на приёмке всё показали и записали замечания. Заселились спокойно.»</p>
+            <footer>— Елена, инвестор</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <h2>Частые вопросы</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Можно ли купить в рассрочку от застройщика?</summary>
+            <p>Да, у нас есть графики с первоначальным взносом и поэтапной оплатой. Условия зависят от объекта — оставьте заявку, подберём вариант.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Как проходит приёмка квартиры?</summary>
+            <p>Назначаем дату, составляем акт с замечаниями, устраняем недочёты и повторно согласуем готовность.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Работаете ли вы с материнским капиталом и субсидиями?</summary>
+            <p>Да, помогаем собрать документы и согласовать оплату с банком и фондами в рамках действующего законодательства.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Есть ли паркинг и кладовые?</summary>
+            <p>На большинстве объектов предусмотрены машиноместа и кладовые помещения — уточняйте по конкретному ЖК.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-strip">
+      <div class="container cta-inner">
+        <div>
+          <h2>Готовы подобрать квартиру?</h2>
+          <p>Оставьте заявку — перезвоним в удобное время и ответим на вопросы.</p>
+        </div>
+        <a class="btn" href="#contacts">Оставить заявку</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container footer-content">
+      <div class="footer-about">
+        <h3>Zastroi Expert</h3>
+        <p>Элитная и комфортная недвижимость. Строим будущее вместе с вами.</p>
+        <div class="contacts">
+          <a href="tel:+79990000000">+7 (999) 000-00-00</a>
+          <a href="mailto:info@zastroiexpert.ru">info@zastroiexpert.ru</a>
+          <span>г. Алматы, пр. Абая, 128</span>
+        </div>
+      </div>
+      <div class="lead-box">
+        <h3>Оставить заявку</h3>
+        <p>Заполните форму, и менеджер свяжется с вами.</p>
+        {% if sent %}
+          <div class="success-message">Заявка отправлена. Спасибо, мы скоро вам позвоним.</div>
+        {% endif %}
+        <form method="post" class="lead-form">
+          {% csrf_token %}
+          <input type="text" name="name" placeholder="Ваше имя" required />
+          <input type="tel" name="phone" placeholder="Телефон" required />
+          <textarea name="message" rows="3" placeholder="Комментарий (необязательно)"></textarea>
+          <button type="submit" class="btn">Отправить заявку</button>
+        </form>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="to-top" id="to-top" aria-label="Наверх" hidden>↑</button>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <script src="{% static 'main/main.js' %}" defer></script>
+</body>
+</html>
